@@ -13,7 +13,7 @@
 | Indexing readiness | ⚠️ GOOD BASE, FIXABLE GAPS — 9 pages fully JS-rendered; "(Draft)" titles on 2 live legal pages; meta/title lengths over display limits on 17 pages |
 | Search Console | ✅ GUIDE WRITTEN — `search-console-guide.md` (submission is Smart's step) |
 | Links | ✅ ZERO BROKEN — 316 internal refs + ~50 JS-built patterns + all external URLs check out; 1 revenue issue (untagged affiliate link) |
-| Affiliate / ASIN | ✅ 6 PRODUCTS VERIFIED — ASINs confirmed, prices set with "as of" notes; rabbitgoo link still untagged (see §5, §13) |
+| Affiliate / ASIN | ✅ 6 PRODUCTS VERIFIED — ASINs confirmed, prices set with "as of" notes; rabbitgoo US link now tagged (UK short link still untagged, see §5, §13) |
 | Demo replacement | ✅ 7 of 10 catalogue entries now real products (6 with prices + carrier with verified ASIN/link, price pending); 3 remain demos (see §13). Carrier images blocked from push — binary files rejected by the push tool (see §13) |
 | PageSpeed (homepage) | ✅ EXCELLENT — mobile 97, desktop 100 (Lighthouse 13.8.0, 2026-12-18 09:09 PST) |
 | Core Web Vitals | ⚠️ GOOD, SMALL FIXES APPLIED — see §8; field data (INP) unavailable — CrUX "No Data" |
@@ -203,7 +203,7 @@ Smart asked for the DEMO placeholder products to be replaced with REAL Amazon pr
 | Catalogue slot | Replacement product | ASIN | Marketplace | Verified price + source + date | Status |
 |---|---|---|---|---|---|
 | supportive-dog-bed (comfort) | Bedsure Orthopedic Dog Bed, Medium Grey | B089QXMQXK | amazon.com | $37.57 — SanePrice, as of Dec 15, 2026 (note: $37.57–$42.99 intraday) | ✅ VERIFIED — demo replaced |
-| dog-harness / rabbitgoo (walking) | rabbitgoo Dog Harness — Large, Black | B01M8JT6FT | amazon.co.uk (short link) / amazon.com (price source) | $17.98 — DoggyDen, as of Dec 17, 2026; corroborated MetaversePlanet Dec 16 | ✅ VERIFIED — price set (link still untagged, see §5) |
+| dog-harness / rabbitgoo (walking) | rabbitgoo Dog Harness — Large, Beige | B08S35YJK7 (US) / B01M8JT6FT (UK, on record) | amazon.com (US SiteStripe link, tag present) | $17.98 — MetaversePlanet, as of Dec 16, 2026 (price pulled live from Amazon); conflicting variant figures $15.16–$26.98 — re-check live | ✅ VERIFIED — US link tagged, 9 Smart photos wired in code (files pending upload); UK short link still untagged |
 | pet-carrier (walking) | LEHNI Soft-Sided Pet Travel Carrier — Grey (model YN007) | B0DQ8FDJXG | amazon.com | — PRICE UNVERIFIED (conflicted $17.99–$49.98; $19.99 cluster Dec 2026 vs mirror shops $28.24–$49.98) | ✅ LINK WIRED — verified ASIN/brand/title/dimensions; SiteStripe link with tag=smartpickorau-20 (linkId 737a5f8928105fbe5bf7418cd57b20fc); price NOT set; rating unverified; Grey + Blue confirmed, White/Green per Smart, unconfirmed; 6 Smart photos wired in code BUT image files NOT in repo yet — binary push blocked (see below) |
 | grooming-brush (grooming) | Hertzko Self-Cleaning Slicker Brush, Purple | B00ZGPI3OY | amazon.com | $14.99 — Pickoryx, as of Dec 17, 2026 (corroborated PawBench Dec 15, Perch & Purr Dec 18) | ✅ VERIFIED — demo replaced |
 | interactive-pet-toy (play) | Outward Hound Hide-A-Squirrel Puzzle, XL | B005VS9WO6 | amazon.com | $17.59 — PawPicked, as of Dec 7, 2026 (corroborated Deal.ai Nov 28) | ✅ VERIFIED — demo replaced |
@@ -235,13 +235,13 @@ Smart asked for the DEMO placeholder products to be replaced with REAL Amazon pr
 ### ⏳ PENDING — needs Smart or the parent agent
 - **Google Search Console submission** — Smart's step (his Google account; guide in §3).
 - **GA4 Measurement ID** — Smart to supply; prep is done (§11).
-- **Amazon Associates Central check** — Smart to confirm the rabbitgoo listing title/price and generate the tagged link (`amazon.co.uk/dp/B01M8JT6FT` + `tag=smartpickorau-20`) before the supplied short link is replaced. Also: confirm the ChomChom Roller ASIN, and the PetAmi blanket ASIN (B07KJSZDN6, single-source) via SiteStripe; verify a dated US price for the Amazon Basics bowl — the 3 remaining demo entries depend on these.
+- **Amazon Associates Central check** — rabbitgoo US link is now tagged (SiteStripe, B08S35YJK7). Still open: generate the tagged UK link (`amazon.co.uk/dp/B01M8JT6FT` + `tag=smartpickorau-20`) — the supplied amzn.eu short link is untagged and earns nothing. Also: confirm the ChomChom Roller ASIN, and the PetAmi blanket ASIN (B07KJSZDN6, single-source) via SiteStripe; verify a dated US price for the Amazon Basics bowl — the 3 remaining demo entries depend on these.
 - **Carrier price + White/Green variations** — needs a live Amazon listing check (price conflicted $17.99–$49.98; White/Green not confirmed in third-party sources).
-- **Carrier images upload** — the 6 JPEGs in `images/pet-carrier/` could NOT be pushed (push tool rejects non-UTF-8 files). Upload them via the GitHub web UI to `images/pet-carrier/` (same filenames); no code change is needed afterwards — the catalogue already references them.
+- **Image uploads (carrier + harness)** — the 6 JPEGs in `images/pet-carrier/` and 9 JPEGs in `images/dog-harness/` could NOT be pushed (push tool rejects non-UTF-8 files). Upload them via the GitHub web UI to the same folders (same filenames); no code change is needed afterwards — the catalogue already references them.
 - **SiteStripe image links** — if Smart supplies them, swap the generic Unsplash photos for the real product photos on the 6 verified products.
 - **Post-fix PageSpeed re-run** — parent's browser route (pagespeed.web.dev) after deployment; no post-fix scores exist yet.
 - **Indexing / ranking / traffic** — nothing claimed; will only be known after Search Console submission + time.
-- **Deployment verification** — ✅ VERIFIED for commits 522763f, 719648c, 5437bfb and 2727912 (see §12). Only the carrier JPEGs remain undeployed (binary upload blocked — GitHub web UI upload needed).
+- **Deployment verification** — ✅ VERIFIED for commits 522763f, 719648c, 5437bfb and 2727912 (see §12). Only the JPEGs remain undeployed (6 carrier + 9 harness; binary upload blocked — GitHub web UI upload needed).
 
 ## Files changed / added (this round)
 **Modified (27):** about.html, adventure-collection.html, affiliate-disclosure.html, best-sellers.html, buying-guides.html, care-collection.html, cat-accessories.html, cat-water-fountain-guide.html, check.html, comfort-collection.html, comparisons.html, contact.html, dog-accessories.html, dog-harness-buying-guide.html, feandrea-orthopedic-dog-bed.html, index.html, js/affiliate-config.js, js/layout.js, js/products.js, keyword-research.md (rewritten), pet-accessories.html, play-collection.html, privacy-policy.html, product-reviews.html, product.html, products.html, terms.html.
@@ -255,3 +255,13 @@ Smart asked for the DEMO placeholder products to be replaced with REAL Amazon pr
 - The PageSpeed Insights API is unreachable from this VM (network block); the live-browser measurement is authoritative and the API was not retried.
 - No Google Search Console, Analytics, or Amazon Associates Central access exists on this side — indexing, traffic and commission status cannot be verified from here.
 - The keyword report's volumes/KD are UNAVAILABLE by design; no paid keyword tool was used.
+
+## Addendum — 2026-12-18 (rabbitgoo harness US update)
+
+Smart supplied 9 photos of the rabbitgoo harness (Beige) and a US SiteStripe link (ASIN B08S35YJK7, tag=smartpickorau-20, linkId 1d18e70c403d8166878647a0cfefa14a).
+- Catalogue entry `dog-harness` updated: name "Large, Beige" (was "Large, Black"), ASIN B08S35YJK7 (US primary), gallery = 9 Smart-supplied photos with descriptive alt text, features rewritten from the photos only (front-clip no-pull, back-clip gentle control, even-pressure padded chest panel, 4 quick-slide straps, top handle / car-riding safety, reflective strips, soft breathable mesh cushion). Colour selector Beige (photographed) / Black (listed, no photo). US SiteStripe link wired verbatim as the primary Buy link.
+- Price kept at $17.98 but re-sourced: as of Dec 16, 2026 (MetaversePlanet — price pulled live from Amazon). Conflicting variant figures exist ($15.16 bestchoiceatlas Dec 13; $26.98 dealnews Nov 11; mirror-shop markups $41.75–$51.96) — re-check on the live listing. Rating changed to "4.5/5 (Dec 2026 review roundups)"; the 185,927-count figure was tied to the UK listing and is not carried over.
+- UK record kept in `js/affiliate-config.js`: ASIN B01M8JT6FT, amzn.eu short link, untagged (no tag= in the final redirect URL) — UK clicks will not earn commission until Smart generates a tagged UK link in Associates Central.
+- Cross-references fixed: `adventure-collection.html` and `dog-accessories.html` now say "Large, Beige". `js/pages.js` colour note generalized to a per-product `colorNote` (carrier rendering unchanged).
+- The 9 harness JPEGs (`images/dog-harness/`) could NOT be pushed — same binary blocker as the carrier JPEGs: the push tool rejects non-UTF-8 files. They exist only in the local working tree; upload via the GitHub web UI to `images/dog-harness/` (same filenames). The product page falls back to placeholders until they are live — no broken images. Total undeployed JPEGs now 15 (6 carrier + 9 harness).
+- No product is presented as personally tested. No price, rating, review count or ASIN was invented.

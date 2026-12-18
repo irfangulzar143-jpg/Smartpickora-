@@ -4,11 +4,16 @@
    earn from qualifying purchases" is shown as ACTIVE on the site.
    Tracking tag CONFIRMED by Smart on 2026-12-18: "smartpickorau-20" for
    BOTH the US and UK marketplaces (recorded in ASSOCIATE_TAGS below).
-   The existing rabbitgoo harness link in js/products.js (an amzn.eu short
-   link) is left exactly as supplied; its tag is hidden inside the short
-   link and could NOT be verified from the short URL itself — do NOT
-   rebuild it into a guessed full URL. Any NEW full Amazon URL built for
-   a verified product must use tag=smartpickorau-20. */
+   The rabbitgoo harness now uses Smart's US SiteStripe link (ASIN
+   B08S35YJK7, tag=smartpickorau-20 present, linkId
+   1d18e70c403d8166878647a0cfefa14a) as its primary Buy link. The UK
+   amzn.eu short link (ASIN B01M8JT6FT) is kept on record below — its tag
+   is hidden inside the short link and could NOT be verified from the
+   short URL itself (no tag= parameter in the final redirect URL), so
+   clicks through it will not currently earn commission; Smart should
+   generate a tagged UK link in Associates Central. Do NOT rebuild it
+   into a guessed full URL. Any NEW full Amazon URL built for a verified
+   product must use tag=smartpickorau-20. */
 const SP_AFFILIATE_CONFIG = {
   /* Associate tags by marketplace. Confirmed by Smart 2026-12-18. */
   ASSOCIATE_TAGS: {
@@ -28,6 +33,6 @@ const SP_AFFILIATE_CONFIG = {
     {id: "pet-water-fountain", note: "VERIFIED 2026-12-18: PetSafe Drinkwell Platinum 168 oz Gray, ASIN B000L3XYZ4, $44.99 as of Dec 16, 2026 (SanePrice). Tagged link: amazon.com/dp/B000L3XYZ4?tag=smartpickorau-20. Generic Unsplash photo (illustrative) until a SiteStripe image arrives."},
     {id: "washable-pet-blanket", note: "Price verified $33.24 (Dec 17, 2026, Grey & Gentle) for PetAmi Waterproof Dog Blanket 60x80 — ASIN B07KJSZDN6 single-source (Desertcart mirror only). Confirm the ASIN via SiteStripe before publishing; stays a demo entry."},
     {id: "pet-hair-remover", note: "Price verified $24.99 (Dec 10, 2026, The Decide Lab) for ChomChom Roller Original White — ASIN NOT confirmed (assumed B00S7F6FBE appears in no source). Do not publish until the ASIN is confirmed via SiteStripe or the live listing."},
-    {id: "dog-harness", note: "ASIN B01M8JT6FT confirmed (live redirect 2026-12-18 + third-party sources). Price VERIFIED $17.98 as of Dec 17, 2026 (DoggyDen). Supplied amzn.eu short link carries NO tag parameter (untagged); tagged equivalent pending Smart confirmation via Associates Central. Generic Unsplash photo (illustrative) until a SiteStripe image arrives."}
+    {id: "dog-harness", note: "UPDATED 2026-12-18: US SiteStripe link wired as primary Buy link (ASIN B08S35YJK7, amazon.com, tag=smartpickorau-20, linkId 1d18e70c403d8166878647a0cfefa14a — supplied by Smart 2026-12-18). Colour corrected to Beige (photographed); Black also listed. Price $17.98 as of Dec 16, 2026 (MetaversePlanet — price pulled live from Amazon); conflicting figures exist for other variants ($15.16 bestchoiceatlas Dec 13; $26.98 dealnews Nov 11; mirror-shop markups $41.75–$51.96) — re-check on the live listing. Rating 4.5/5 (Dec 2026 review roundups; the 185,927-count figure was tied to the UK listing and is NOT carried over). UK record: ASIN B01M8JT6FT (amazon.co.uk/dp/B01M8JT6FT via amzn.eu/d/00GIq9al), price $17.98 as of Dec 17, 2026 (DoggyDen); short link UNTAGGED — no tag= in the final redirect URL, so UK clicks will not earn commission until Smart generates a tagged UK link in Associates Central. 9 real product photos supplied by Smart (Beige, in images/dog-harness/) — IMAGE UPLOAD BLOCKED: github push-files rejects non-UTF-8 files, so the JPEGs are in the local working tree only and must be uploaded via the GitHub web UI; the product page falls back to placeholders until they are live."}
   ]
 };
