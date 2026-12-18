@@ -35,7 +35,7 @@ function affiliateButton(p){
   let html = "";
   if (a) html += `<a class="btn btn-gold" href="${esc(a)}" target="_blank" rel="sponsored noopener noreferrer">View on Amazon</a>`;
   if (c) html += `<a class="btn btn-gold" href="${esc(c)}" target="_blank" rel="sponsored noopener noreferrer">View at partner store</a>`;
-  return html || '<button type="button" class="btn btn-off" disabled>Affiliate link coming soon</button>';
+  return html || '<button type="button" class="btn btn-off" disabled>Check the retailer listing</button>';
 }
 
 const listHTML = arr => (arr || []).map(f => `<li>${esc(f)}</li>`).join("");
@@ -51,7 +51,7 @@ function productCard(p){
       <p class="lbl">Key features</p><ul>${listHTML(p.features)}</ul>
       <div class="pc"><div class="pro"><p class="lbl">Pros</p><ul>${listHTML(p.pros)}</ul></div>
       <div class="con"><p class="lbl">Cons</p><ul>${listHTML(p.cons)}</ul></div></div>
-      <p class="meta"><strong>Price:</strong> ${p.price == null ? "Price to be verified" : esc(p.price) + (p.priceNote ? " <span class=\"muted small\">(" + esc(p.priceNote) + ")</span>" : "")}</p>
+      <p class="meta"><strong>Price:</strong> ${p.price == null ? "Check the retailer listing for the current price" : esc(p.price) + (p.priceNote ? " <span class=\"muted small\">(" + esc(p.priceNote) + ")</span>" : "")}</p>
       <p class="meta"><strong>Rating:</strong> ${p.rating == null ? "Not independently verified — check the retailer listing" : esc(p.rating)}</p>
       ${(safeUrl(p.amazonAffiliateUrl) || safeUrl(p.cjAffiliateUrl)) ? '<p class="small affiliate-note">Affiliate link: we may earn a commission from qualifying purchases at no extra cost to you.</p>' : ""}
       <div class="actions">

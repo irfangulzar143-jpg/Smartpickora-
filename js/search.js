@@ -12,8 +12,8 @@
                          .sort((a, b) => a.name.localeCompare(b.name));
     box.hidden = false;
     info.textContent = hits.length
-      ? hits.length + " demo product" + (hits.length > 1 ? "s" : "") + " found for “" + raw + "”"
-      : "No demo products match “" + raw + "”. Try another word or browse the categories.";
+      ? hits.length + " product" + (hits.length > 1 ? "s" : "") + " found for “" + raw + "”"
+      : "No products match “" + raw + "”. Try another word or browse the categories.";
     grid.innerHTML = hits.map(productCard).join("");
   }
 
