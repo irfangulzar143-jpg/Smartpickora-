@@ -25,6 +25,23 @@
       document.head.appendChild(s);
     } catch (e) {}
   };
+  const addProductSchema = p => {
+    try {
+      const price = p.price ? String(p.price).replace(/[^0-9.]/g, "") : null;
+      const m = p.rating ? String(p.rating).match(/^([\d.]+)\/5 \(([\d,]+) (?:Amazon ratings|reviews)/) : null;
+      const url = location.origin + location.pathname + "?id=" + encodeURIComponent(p.id);
+      const data = {"@context":"https://schema.org","@type":"Product","name":p.name,"brand":{"@type":"Brand","name":p.brand},"sku":p.asin,"mpn":p.asin,"image":location.origin + "/" + p.image,"description":p.description,"url":url};
+      if (price) data.offers = {"@type":"Offer","url":url,"priceCurrency":"USD","price":price,"availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition"};
+      if (m) data.aggregateRating = {"@type":"AggregateRating","ratingValue":m[1],"reviewCount":m[2].replace(/,/g, "")};
+      const old = document.querySelector('script[data-schema="product"]');
+      if (old) old.remove();
+      const s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.dataset.schema = "product";
+      s.textContent = JSON.stringify(data);
+      document.head.appendChild(s);
+    } catch (e) {}
+  };
   const setMeta = (title, desc) => { document.title = title; const m = document.querySelector('meta[name="description"]'); if (m) m.content = desc; };
   const problem = msg => { root.innerHTML = '<div class="wrap section"><div class="errbox" role="alert"></div></div>'; root.querySelector(".errbox").textContent = msg; };
 
@@ -105,6 +122,7 @@
     }
     const p = PRODUCTS[idx], c = catById(p.category);
     setMeta(p.name + " – SmartPickora", "Product information for " + p.name + ". Verify specifications, price and availability on the retailer listing.");
+    addProductSchema(p);
     const canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) canonicalLink.href = location.origin + location.pathname + "?id=" + encodeURIComponent(p.id);
     const gallery = p.gallery || [p.image, placeholderImage(p.name, c.hue, idx + 1), placeholderImage(p.name, c.hue, idx + 2)];
