@@ -186,6 +186,7 @@ Notable findings:
 - Remote head verified as `97ea0a5` before pushing (no concurrent writes).
 - Live verification (curl, 2026-12-18 ~09:18 PST): homepage HTTP 200, 22,729 B, contains hero-cat `width="400" height="275"` and hero `w=880`; products.html HTTP 200 with the new description ("Compare features before buying"); dog-accessories.html HTTP 200; sitemap.xml HTTP 200 with 22 `<loc>`; search-console-guide.md HTTP 200; technical-seo-audit-2026-12-18.md HTTP 200.
 - Note: the first live check seconds after the push returned the previous deployment (homepage 22,567 B, old content) — GitHub Pages deploy lag of ~90 seconds, not a failure. The re-check confirmed the new deployment.
+- **Commit 3 (demo replacement) — verified live 2026-12-18 ~09:25 PST:** commit `719648c2682404c20e4bc4a9fe47c215da377ff7` ("Demo replacement: 6 verified real products with prices…"), pushed via GitHub MCP `push_files` (5 files, 0 hash mismatches). Live `js/products.js` HTTP 200 (13,082 B) contains all 6 verified ASINs (B089QXMQXK, B01M8JT6FT, B00ZGPI3OY, B005VS9WO6, B000634MH8, B000L3XYZ4), all 6 verified prices ($37.57, $17.98, $14.99, $17.59, $69.99, $44.99), `tag=smartpickorau-20`, and `priceNote`; `isDemo:true` count is 4 (the remaining demos). Homepage and products.html both HTTP 200. Local repo synced to origin/main (HEAD 719648c, tree clean).
 
 ## 13. Demo product replacement — 🔄 IN PROGRESS (new instruction from Smart, 2026-12-18 09:17 PST)
 
@@ -242,7 +243,7 @@ Smart asked for the DEMO placeholder products to be replaced with REAL Amazon pr
 **Modified (27):** about.html, adventure-collection.html, affiliate-disclosure.html, best-sellers.html, buying-guides.html, care-collection.html, cat-accessories.html, cat-water-fountain-guide.html, check.html, comfort-collection.html, comparisons.html, contact.html, dog-accessories.html, dog-harness-buying-guide.html, feandrea-orthopedic-dog-bed.html, index.html, js/affiliate-config.js, js/layout.js, js/products.js, keyword-research.md (rewritten), pet-accessories.html, play-collection.html, privacy-policy.html, product-reviews.html, product.html, products.html, terms.html.
 **Added (2):** search-console-guide.md, technical-seo-audit-2026-12-18.md (this report).
 **Deleted (0).** Nothing was deleted; no working page was broken.
-**Commits:** `522763f` (this round's fix pass + keyword research + Search Console guide + audit report draft). Demo replacement (products.js, main.js, pages.js, affiliate-config.js + this report §5/§13): commit to be added after push.
+**Commits:** `522763f` (this round's fix pass + keyword research + Search Console guide + audit report draft); `719648c` (demo replacement: 6 verified real products with prices, generic illustrative photos, tagged Amazon links, price-note templates).
 
 ## Limitations of this audit
 - PageSpeed was measured on the homepage only; the two key pages were not separately run.
