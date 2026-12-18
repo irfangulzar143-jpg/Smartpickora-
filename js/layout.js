@@ -14,7 +14,7 @@
     ["about.html","About Us"],["contact.html","Contact"],["privacy-policy.html","Privacy Policy"],
     ["affiliate-disclosure.html","Affiliate Disclosure"],["terms.html","Terms"]
   ];
-  const GA_MEASUREMENT_ID = "";
+  const GA_MEASUREMENT_ID = ""; // NOTE: index.html does not load layout.js — add the gtag snippet there too when a Measurement ID is supplied.
   if (/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ window.dataLayer.push(arguments); };

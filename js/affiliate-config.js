@@ -28,6 +28,6 @@ const SP_AFFILIATE_CONFIG = {
     {id: "pet-water-fountain", note: "Demo placeholder — needs a real model, ASIN and verified price."},
     {id: "washable-pet-blanket", note: "Demo placeholder — needs a real model, ASIN and verified price."},
     {id: "pet-hair-remover", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "dog-harness", note: "Listed with an amzn.eu short link; ASIN field says 'UK listing — verify ASIN', price null, rating unverified. Confirm ASIN, price and tag in Associates Central."}
+    {id: "dog-harness", note: "ASIN B01M8JT6FT confirmed (live redirect 2026-12-18 + third-party sources). Supplied amzn.eu short link carries NO tag parameter (untagged); tagged equivalent pending Smart confirmation via Associates Central. Price still null, rating unverified."}
   ]
 };
