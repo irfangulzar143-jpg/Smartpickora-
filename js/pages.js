@@ -13,7 +13,7 @@
   if (!root || !page) return;
 
   const params = new URLSearchParams(location.search);
-  const NOTICE = '<aside class="notice" role="note"><strong>Product information notice:</strong> Most catalogue entries are examples and have not been independently tested. Verify product specifications, price, availability, seller and reviews on the retailer listing. Some products may have active affiliate links.</aside>';
+  const NOTICE = '<aside class="notice" role="note"><strong>Product information notice:</strong> Some catalogue entries are verified products and some are still research examples. We have not independently tested any product. Verify product specifications, price, availability, seller and reviews on the retailer listing. Some products may have active affiliate links.</aside>';
   const ul = a => `<ul>${listHTML(a)}</ul>`;
   const crumbs = items => `<nav class="crumbs wrap" aria-label="Breadcrumb">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`).join("<i> / </i>")}</nav>`;
   /* Inject a FAQPage JSON-LD block for a page's visible FAQ. Pairs: [[question, answer], ...] */
@@ -116,7 +116,7 @@
     const related = PRODUCTS.filter(x => x.category === p.category && x.id !== p.id).slice(0, 3);
     const faq = [
       ["Is this a real review?", p.isDemo ? "No. This is sample catalogue content. No hands-on testing, customer reviews or verified ratings are shown." : "No. This is a product listing, not a hands-on review. We have not independently tested the product or verified customer ratings."],
-      ["What does it cost?", "Price to be verified. Always check the seller’s page for the current price."],
+      ["What does it cost?", p.price ? ("Price " + p.price + (p.priceNote ? " (" + p.priceNote + ")." : ".") + " Always check the seller’s page for the current price.") : "Price to be verified. Always check the seller’s page for the current price."],
       ["Where can I buy it?", (p.amazonAffiliateUrl || p.cjAffiliateUrl) ? "Use the active retailer button on this page to view the listing. Check the seller, current price, specifications and availability before buying." : "An affiliate link is not available for this product yet. Check back later for an eligible retailer link."],
       ["How do I compare it?", "Tap Compare on this page, then open the comparison tool to see up to three products side by side."]
     ];
@@ -130,20 +130,20 @@
         <div class="detail-copy">
           <span class="cat">${esc(c.name)}</span><h1>${esc(p.name)}</h1>
           <p class="muted">${esc(p.description)}</p>
-          <p class="meta"><strong>Price:</strong> ${p.price == null ? "Price to be verified" : esc(p.price)}</p>
+          <p class="meta"><strong>Price:</strong> ${p.price == null ? "Price to be verified" : esc(p.price) + (p.priceNote ? " <span class=\"muted small\">(" + esc(p.priceNote) + ")</span>" : "")}</p>
           <p class="meta"><strong>Rating:</strong> ${p.rating == null ? "Not independently verified — check the retailer listing" : esc(p.rating)}</p>
           <div class="actions"><button type="button" class="btn btn-line" data-compare="${esc(p.id)}" aria-pressed="false">Compare</button>${affiliateButton(p)}</div>
         </div>
       </div>
       ${NOTICE}
-      <h2>Overview</h2><p>${esc(p.description)} This page has no first-hand testing and does not describe verified specifications.</p>
+      <h2>Overview</h2><p>${esc(p.description)}${p.isDemo ? " This page has no first-hand testing and does not describe verified specifications." : " This page has no first-hand testing; the price shown was verified against third-party sources on the date shown."}</p>
       <h2>Important features</h2>${ul(p.features)}
-      <div class="pc"><div class="pro"><h3>Sample pros</h3>${ul(p.pros)}</div><div class="con"><h3>Sample cons</h3>${ul(p.cons)}</div></div>
+      <div class="pc"><div class="pro"><h3>${p.isDemo ? "Sample pros" : "Pros"}</h3>${ul(p.pros)}</div><div class="con"><h3>${p.isDemo ? "Sample cons" : "Cons"}</h3>${ul(p.cons)}</div></div>
       <h2>Who might consider this product</h2><p>Readers who want to compare ${esc(c.name)} options and check verified specifications before choosing.</p>
       <h2>Who might prefer an alternative</h2><p>Readers with specific needs, such as budget, size or compatibility, may prefer another option once verified details are available.</p>
       <h2>Compare this product</h2><p>Add it to a comparison with up to two other products.</p>
       <div class="btn-row"><button type="button" class="btn btn-line" data-compare="${esc(p.id)}" aria-pressed="false">Compare</button><a class="btn btn-teal" href="comparisons.html">Open comparison tool</a></div>
-      <h2>Price verification</h2><p>Price and availability have not been checked. Confirm both on the seller’s website before you buy.</p>
+      <h2>Price verification</h2><p>${p.priceNote ? ("Price " + esc(p.price) + " verified " + esc(p.priceNote) + ". Prices change — confirm the current price on the seller’s website before you buy.") : "Price and availability have not been checked. Confirm both on the seller’s website before you buy."}</p>
       <h2>Frequently asked questions</h2>
       ${faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
       <h2>Related products</h2><div class="grid">${related.map(productCard).join("")}</div>
@@ -166,7 +166,7 @@
     setMeta("Compare Pet Accessories – SmartPickora", "Compare dog and cat accessories by features, care needs and practical buying considerations. Verify current product details with the retailer.");
     root.innerHTML = crumbs([["Home","index.html"],["Products","products.html"],["Comparisons"]]) + `<section class="section wrap">
       <h1>Compare pet accessories</h1>${NOTICE}
-      <p class="muted">Choose up to three demo products. Anything not yet checked says “To be verified”.</p>
+      <p class="muted">Choose up to three products. Anything not yet checked says “To be verified”.</p>
       <div class="controls">${[0, 1, 2].map(i => `<label>Product ${i + 1}<select class="cmpSel">${options(chosen[i])}</select></label>`).join("")}</div>
       <div id="cmpOut"></div>
       <h2>Comparing products — frequently asked questions</h2>
@@ -226,7 +226,7 @@
       <div class="grid">${GUIDES.map(([t, c, s, pts]) => `<article class="card"><div class="cb">
         <span class="demo-tag">DEMO CONTENT</span><h2 class="gh">${esc(t)}</h2><p>${esc(s)}</p>
         <details class="faq"><summary>Sample checklist</summary><ul>${listHTML(pts)}</ul></details>
-        <div class="actions"><a class="btn btn-teal" href="products.html?cat=${encodeURIComponent(c)}">Browse related demo products</a></div></div></article>`).join("")}</div>
+        <div class="actions"><a class="btn btn-teal" href="products.html?cat=${encodeURIComponent(c)}">Browse related products</a></div></div></article>`).join("")}</div>
       <h2>Buying guides — frequently asked questions</h2>
       ${GUIDES_FAQ.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
       <p class="small muted" style="margin-top:16px">Affiliate disclosure: SmartPickora may earn a commission from active affiliate links at no extra cost to you. <a href="affiliate-disclosure.html">Read more</a>.</p></section>`;

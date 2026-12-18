@@ -19,15 +19,15 @@ const SP_AFFILIATE_CONFIG = {
      Each entry needs: real ASIN, current verified price, seller check,
      and a tagged Associates link for the right marketplace. */
   PRODUCTS_TO_VERIFY: [
-    {id: "supportive-dog-bed", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "pet-carrier", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "grooming-brush", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "interactive-pet-toy", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "cat-scratching-post", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "stainless-pet-bowl", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "pet-water-fountain", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "washable-pet-blanket", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "pet-hair-remover", note: "Demo placeholder — needs a real model, ASIN and verified price."},
-    {id: "dog-harness", note: "ASIN B01M8JT6FT confirmed (live redirect 2026-12-18 + third-party sources). Supplied amzn.eu short link carries NO tag parameter (untagged); tagged equivalent pending Smart confirmation via Associates Central. Price still null, rating unverified."}
+    {id: "supportive-dog-bed", note: "VERIFIED 2026-12-18: Bedsure Orthopedic Dog Bed, Medium Grey, ASIN B089QXMQXK, $37.57 as of Dec 15, 2026 (SanePrice). Tagged link: amazon.com/dp/B089QXMQXK?tag=smartpickorau-20. Generic Unsplash photo (illustrative) until a SiteStripe image arrives."},
+    {id: "pet-carrier", note: "Price verified $52.99 (Dec 18, 2026, The Ranks) for Sherpa Original Deluxe Medium Black — ASIN NOT confirmed (assumed B0002DJOKI appears in no source). Do not publish until the ASIN is confirmed via SiteStripe or the live listing."},
+    {id: "grooming-brush", note: "VERIFIED 2026-12-18: Hertzko Self Cleaning Slicker Brush, Purple, ASIN B00ZGPI3OY, $14.99 as of Dec 17, 2026 (Pickoryx). Tagged link: amazon.com/dp/B00ZGPI3OY?tag=smartpickorau-20. Generic Unsplash photo (illustrative) until a SiteStripe image arrives."},
+    {id: "interactive-pet-toy", note: "VERIFIED 2026-12-18: Outward Hound Hide-A-Squirrel XL, ASIN B005VS9WO6, $17.59 as of Dec 7, 2026 (PawPicked). Tagged link: amazon.com/dp/B005VS9WO6?tag=smartpickorau-20. Generic Unsplash photo (illustrative) until a SiteStripe image arrives."},
+    {id: "cat-scratching-post", note: "VERIFIED 2026-12-18: SmartCat Pioneer Pet Ultimate Scratching Post, Beige, ASIN B000634MH8, $69.99 as of Dec 17, 2026 (PetProofLab). Tagged link: amazon.com/dp/B000634MH8?tag=smartpickorau-20. Generic Unsplash photo (illustrative) until a SiteStripe image arrives."},
+    {id: "stainless-pet-bowl", note: "ASIN B01DOP5L4M confirmed (Amazon Basics bowl) but PRICE UNVERIFIED — dated Dec 2026 US prices disagree ($16.81–$27.98, all undated). Stays a demo entry until a dated price is verified."},
+    {id: "pet-water-fountain", note: "VERIFIED 2026-12-18: PetSafe Drinkwell Platinum 168 oz Gray, ASIN B000L3XYZ4, $44.99 as of Dec 16, 2026 (SanePrice). Tagged link: amazon.com/dp/B000L3XYZ4?tag=smartpickorau-20. Generic Unsplash photo (illustrative) until a SiteStripe image arrives."},
+    {id: "washable-pet-blanket", note: "Price verified $33.24 (Dec 17, 2026, Grey & Gentle) for PetAmi Waterproof Dog Blanket 60x80 — ASIN B07KJSZDN6 single-source (Desertcart mirror only). Confirm the ASIN via SiteStripe before publishing; stays a demo entry."},
+    {id: "pet-hair-remover", note: "Price verified $24.99 (Dec 10, 2026, The Decide Lab) for ChomChom Roller Original White — ASIN NOT confirmed (assumed B00S7F6FBE appears in no source). Do not publish until the ASIN is confirmed via SiteStripe or the live listing."},
+    {id: "dog-harness", note: "ASIN B01M8JT6FT confirmed (live redirect 2026-12-18 + third-party sources). Price VERIFIED $17.98 as of Dec 17, 2026 (DoggyDen). Supplied amzn.eu short link carries NO tag parameter (untagged); tagged equivalent pending Smart confirmation via Associates Central. Generic Unsplash photo (illustrative) until a SiteStripe image arrives."}
   ]
 };

@@ -51,7 +51,7 @@ function productCard(p){
       <p class="lbl">Key features</p><ul>${listHTML(p.features)}</ul>
       <div class="pc"><div class="pro"><p class="lbl">Pros</p><ul>${listHTML(p.pros)}</ul></div>
       <div class="con"><p class="lbl">Cons</p><ul>${listHTML(p.cons)}</ul></div></div>
-      <p class="meta"><strong>Price:</strong> ${p.price == null ? "Price to be verified" : esc(p.price)}</p>
+      <p class="meta"><strong>Price:</strong> ${p.price == null ? "Price to be verified" : esc(p.price) + (p.priceNote ? " <span class=\"muted small\">(" + esc(p.priceNote) + ")</span>" : "")}</p>
       <p class="meta"><strong>Rating:</strong> ${p.rating == null ? "Not independently verified — check the retailer listing" : esc(p.rating)}</p>
       ${(safeUrl(p.amazonAffiliateUrl) || safeUrl(p.cjAffiliateUrl)) ? '<p class="small affiliate-note">Affiliate link: we may earn a commission from qualifying purchases at no extra cost to you.</p>' : ""}
       <div class="actions">
@@ -66,7 +66,7 @@ function renderHome(){
   if (cg) cg.innerHTML = CATEGORIES.map(c => {
     const first = firstProductByCategory.get(c.id);
     if (!first) return "";
-    return `<a class="cat-card" href="products.html?cat=${encodeURIComponent(c.id)}"><img src="${esc(first.image)}" data-pid="${esc(first.id)}" alt="Demo placeholder for ${esc(c.name)}" loading="lazy" width="400" height="300"><span>${esc(c.name)}</span></a>`;
+    return `<a class="cat-card" href="products.html?cat=${encodeURIComponent(c.id)}"><img src="${esc(first.image)}" data-pid="${esc(first.id)}" alt="${esc(first.imageAlt || c.name)}" loading="lazy" width="400" height="300"><span>${esc(c.name)}</span></a>`;
   }).join("");
   if (fg) fg.innerHTML = CATEGORIES.map(c => firstProductByCategory.get(c.id)).filter(Boolean).map(productCard).join("");
 }
