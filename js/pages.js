@@ -125,18 +125,19 @@
       <div class="detail-grid">
         <div>
           <div class="imgbox big"><img id="mainImg" src="${esc(gallery[0])}" data-pid="${esc(p.id)}" alt="${esc(p.imageAlt)}" width="400" height="300">${p.isDemo ? '<span class="demo">SAMPLE</span>' : ""}</div>
-          <div class="thumbs">${gallery.map((g, i) => `<button type="button" class="thumb" data-src="${esc(g)}" aria-label="Show product image ${i + 1}"><img src="${esc(g)}" alt="" loading="lazy" width="80" height="60"></button>`).join("")}</div>
+          <div class="thumbs">${gallery.map((g, i) => `<button type="button" class="thumb" data-src="${esc(g)}" data-alt="${esc((p.galleryAlts && p.galleryAlts[i]) || p.imageAlt)}" aria-label="Show product image ${i + 1}"><img src="${esc(g)}" alt="${esc((p.galleryAlts && p.galleryAlts[i]) || "")}" loading="lazy" width="80" height="60"></button>`).join("")}</div>
         </div>
         <div class="detail-copy">
           <span class="cat">${esc(c.name)}</span><h1>${esc(p.name)}</h1>
           <p class="muted">${esc(p.description)}</p>
           <p class="meta"><strong>Price:</strong> ${p.price == null ? "Price to be verified" : esc(p.price) + (p.priceNote ? " <span class=\"muted small\">(" + esc(p.priceNote) + ")</span>" : "")}</p>
           <p class="meta"><strong>Rating:</strong> ${p.rating == null ? "Not independently verified — check the retailer listing" : esc(p.rating)}</p>
+          ${p.colors ? `<div class="variations"><p class="meta"><strong>Colour:</strong> <span id="colorName">${esc(p.colors[0])}</span></p><div class="btn-row" role="group" aria-label="Choose a colour">${p.colors.map((col, i) => `<button type="button" class="btn ${i === 0 ? "btn-teal" : "btn-line"}" data-color="${esc(col)}" aria-pressed="${i === 0}">${esc(col)}</button>`).join("")}</div><p class="muted small">Photos show ${esc(p.photographedColor || p.colors[0])}. White, Blue and Green are listed for this model — confirm availability on the listing; no photos exist for them yet.</p></div>` : ""}
           <div class="actions"><button type="button" class="btn btn-line" data-compare="${esc(p.id)}" aria-pressed="false">Compare</button>${affiliateButton(p)}</div>
         </div>
       </div>
       ${NOTICE}
-      <h2>Overview</h2><p>${esc(p.description)}${p.isDemo ? " This page has no first-hand testing and does not describe verified specifications." : " This page has no first-hand testing; the price shown was verified against third-party sources on the date shown."}</p>
+      <h2>Overview</h2><p>${esc(p.description)}${p.isDemo ? " This page has no first-hand testing and does not describe verified specifications." : (p.priceNote ? " This page has no first-hand testing; the price shown was verified against third-party sources on the date shown." : " This page has no first-hand testing; the price has not been verified yet — check the current listing before buying.")}</p>
       <h2>Important features</h2>${ul(p.features)}
       <div class="pc"><div class="pro"><h3>${p.isDemo ? "Sample pros" : "Pros"}</h3>${ul(p.pros)}</div><div class="con"><h3>${p.isDemo ? "Sample cons" : "Cons"}</h3>${ul(p.cons)}</div></div>
       <h2>Who might consider this product</h2><p>Readers who want to compare ${esc(c.name)} options and check verified specifications before choosing.</p>
@@ -149,7 +150,12 @@
       <h2>Related products</h2><div class="grid">${related.map(productCard).join("")}</div>
       <h2>Affiliate disclosure</h2><p>SmartPickora may earn a commission if an affiliate link is active and you buy through it, at no extra cost to you. <a href="affiliate-disclosure.html">Read the full disclosure</a>.</p>
     </article>`;
-    document.querySelectorAll(".thumb").forEach(b => b.addEventListener("click", () => { $("#mainImg").src = b.dataset.src; }));
+    document.querySelectorAll(".thumb").forEach(b => b.addEventListener("click", () => { $("#mainImg").src = b.dataset.src; const alt = b.dataset.alt; if (alt) $("#mainImg").alt = alt; }));
+    document.querySelectorAll("[data-color]").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-color]").forEach(x => { x.classList.remove("btn-teal"); x.classList.add("btn-line"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.remove("btn-line"); b.classList.add("btn-teal"); b.setAttribute("aria-pressed", "true");
+      const cn = $("#colorName"); if (cn) cn.textContent = b.dataset.color;
+    }));
     syncCompare();
   }
 
