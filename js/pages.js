@@ -6,7 +6,7 @@
 
   /* Put your real contact email between the quotes to make the Contact form open the visitor's email app.
      While it is empty, the form says clearly that it does not send messages yet. */
-  const CONTACT_EMAIL = "";
+  const CONTACT_EMAIL = "smartpickora123@gmail.com";
 
   const root = document.getElementById("pageRoot");
   const page = document.body ? document.body.dataset.page : "";
@@ -16,6 +16,15 @@
   const NOTICE = '<aside class="notice" role="note"><strong>Product information notice:</strong> Most catalogue entries are examples and have not been independently tested. Verify product specifications, price, availability, seller and reviews on the retailer listing. Some products may have active affiliate links.</aside>';
   const ul = a => `<ul>${listHTML(a)}</ul>`;
   const crumbs = items => `<nav class="crumbs wrap" aria-label="Breadcrumb">${items.map(([t, h]) => h ? `<a href="${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`).join("<i> / </i>")}</nav>`;
+  /* Inject a FAQPage JSON-LD block for a page's visible FAQ. Pairs: [[question, answer], ...] */
+  const addFaqSchema = pairs => {
+    try {
+      const s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.textContent = JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":pairs.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))});
+      document.head.appendChild(s);
+    } catch (e) {}
+  };
   const setMeta = (title, desc) => { document.title = title; const m = document.querySelector('meta[name="description"]'); if (m) m.content = desc; };
   const problem = msg => { root.innerHTML = '<div class="wrap section"><div class="errbox" role="alert"></div></div>'; root.querySelector(".errbox").textContent = msg; };
 
@@ -145,6 +154,11 @@
   }
 
   /* ---------- COMPARISON TOOL (up to 3 products) ---------- */
+  const CMP_FAQ = [
+    ["How many products can I compare at once?", "Up to three. Choose them from the three dropdowns above, or add products with the Compare button on any product page."],
+    ["Why do some products say “To be verified”?", "Because no price or specification has been verified for that entry yet. Catalogue entries are research examples until a real product, price and retailer link are confirmed."],
+    ["Does comparing products here place an order?", "No. Comparison is research only. To buy, use the retailer button on a product page and check the seller, current price, specifications and availability before ordering."]
+  ];
   function comparePage(){
     const defaults = ["supportive-dog-bed", "dog-harness", "pet-water-fountain"];
     let chosen = compare.length ? compare.slice(0, 3) : defaults;
@@ -154,7 +168,11 @@
       <h1>Compare pet accessories</h1>${NOTICE}
       <p class="muted">Choose up to three demo products. Anything not yet checked says “To be verified”.</p>
       <div class="controls">${[0, 1, 2].map(i => `<label>Product ${i + 1}<select class="cmpSel">${options(chosen[i])}</select></label>`).join("")}</div>
-      <div id="cmpOut"></div></section>`;
+      <div id="cmpOut"></div>
+      <h2>Comparing products — frequently asked questions</h2>
+      ${CMP_FAQ.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+      </section>`;
+    addFaqSchema(CMP_FAQ);
     const rows = [
       ["Category", p => esc(catById(p.category).name)],
       ["Key features", p => ul(p.features)],
@@ -194,6 +212,12 @@
     ["Choosing Pet Bowls and Water Fountains", "feeding", "Compare daily-use convenience, cleaning and ongoing maintenance.",
       ["Choose capacity suited to your pet", "Check material and cleaning instructions", "For fountains, confirm filter availability and replacement costs", "Keep drinking water fresh and clean equipment regularly"]]
   ];
+  const GUIDES_FAQ = [
+    ["Are SmartPickora's buying guides tested reviews?", "No. They are practical checklists, not product tests. They explain what to compare — size, materials, cleaning, safety guidance — and readers should verify specifications, fit and current retailer details before buying."],
+    ["Where do I start when choosing a pet accessory?", "Start with your pet's size and needs, not with a brand. Measure first, then compare the features that matter for your routine, and check the return policy before ordering."],
+    ["How do I compare products side by side?", "Use the comparison tool to compare up to three products by features, pros, cons and verified price — where a price has been verified."],
+    ["Do prices on SmartPickora stay current?", "No. Prices, stock and specifications change, and some catalogue entries have no verified price at all. Always confirm the current price on the retailer listing before you buy."]
+  ];
   function guidesPage(){
     setMeta("Pet Buying Guides – SmartPickora", "Practical checklists for choosing pet beds, harnesses, carriers, grooming tools, enrichment toys and feeding accessories.");
     root.innerHTML = crumbs([["Home","index.html"],["Buying Guides"]]) + `<section class="section wrap">
@@ -203,7 +227,10 @@
         <span class="demo-tag">DEMO CONTENT</span><h2 class="gh">${esc(t)}</h2><p>${esc(s)}</p>
         <details class="faq"><summary>Sample checklist</summary><ul>${listHTML(pts)}</ul></details>
         <div class="actions"><a class="btn btn-teal" href="products.html?cat=${encodeURIComponent(c)}">Browse related demo products</a></div></div></article>`).join("")}</div>
+      <h2>Buying guides — frequently asked questions</h2>
+      ${GUIDES_FAQ.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
       <p class="small muted" style="margin-top:16px">Affiliate disclosure: SmartPickora may earn a commission from active affiliate links at no extra cost to you. <a href="affiliate-disclosure.html">Read more</a>.</p></section>`;
+    addFaqSchema(GUIDES_FAQ);
   }
 
   /* ---------- ABOUT / PRIVACY / TERMS / DISCLOSURE ---------- */
@@ -239,7 +266,7 @@
       <p>These terms are general information and should be reviewed by the site owner for the laws applicable to the business and its visitors.</p>`},
     disclosure: {title: "Affiliate Disclosure", desc: "How SmartPickora discloses affiliate links and potential commissions to readers.", body: `
       <p>SmartPickora may use affiliate links. If you click an affiliate link and make a qualifying purchase, we may earn a commission at no additional cost to you. A commission does not mean a product is suitable for every shopper.</p>
-      <h2>Amazon Associates disclosure</h2><p>When SmartPickora participates in the Amazon Associates Program, this site will clearly display the required statement: <strong>“As an Amazon Associate I earn from qualifying purchases.”</strong> We will not describe ourselves as an active Amazon Associate unless our participation is accepted and active.</p>
+      <h2>Amazon Associates disclosure</h2><p>SmartPickora participates in the Amazon Associates Program. <strong>“As an Amazon Associate I earn from qualifying purchases.”</strong></p>
       <h2>How to recognise affiliate links</h2><p>Where affiliate links are active, we aim to place a clear notice near the link or product recommendation, in addition to this page. A retailer button may take you to a third-party website, where the retailer's terms, prices, availability and privacy policy apply.</p>
       <h2>Product information and editorial independence</h2><p>Some catalogue entries are illustrative examples and are not verified product endorsements or product tests. We do not claim personal testing unless a page describes a real test. Always check the current seller listing for price, stock, specifications, sizing, safety information and return terms.</p>
       <h2>Independence</h2><p>SmartPickora is an independent website and is not owned by or officially endorsed by Amazon or any retailer. Brand and product names belong to their respective owners.</p>
@@ -257,7 +284,7 @@
   function contactPage(){
     setMeta("Contact Us – SmartPickora", "Contact SmartPickora.");
     root.innerHTML = crumbs([["Home","index.html"],["Contact Us"]]) + `<section class="section wrap page"><h1>Contact Us</h1>
-      <p>Have a question or a product suggestion? Use the form below.</p>
+      <p>Have a question or a product suggestion? Use the form below, or email us directly at <a href="mailto:smartpickora123@gmail.com">smartpickora123@gmail.com</a>.</p>
       <form id="contactForm" class="form">
         <label for="cName">Your name</label><input id="cName" required autocomplete="name">
         <label for="cEmail">Your email</label><input id="cEmail" type="email" required autocomplete="email">

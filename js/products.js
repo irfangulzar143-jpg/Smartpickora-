@@ -1,4 +1,9 @@
-/* SmartPickora pet-only catalogue. Research ideas only; verify all products before purchase. */
+/* SmartPickora pet-only catalogue. Research ideas only; verify all products before purchase.
+   Affiliate status 2026-12-18: Associates account APPROVED and tag smartpickorau-20 CONFIRMED by Smart for US + UK. New full Amazon URLs must use tag=smartpickorau-20. The rabbitgoo amzn.eu short link is left as-is — its tag cannot be verified from the short URL itself.
+   See js/affiliate-config.js (SP_AFFILIATE_CONFIG.PRODUCTS_TO_VERIFY) before
+   presenting any entry as a recommendation. Never invent a price, rating,
+   review count, ASIN or Amazon URL. The rabbitgoo harness link below is the
+   supplied amzn.eu short link, left as-is; its tag is unverified. */
 const CATEGORIES = [
   {id:"pets",name:"Pet Accessories",hue:145,sample:"Check size, materials, safety guidance and fit for your pet before purchase."},
   {id:"comfort",name:"Beds & Comfort",hue:145,sample:"Compare size, support, washable covers and materials."},

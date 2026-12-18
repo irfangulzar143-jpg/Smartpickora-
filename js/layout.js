@@ -2,12 +2,17 @@
 (function(){
   "use strict";
   const NAV = [
-    ["index.html","Home"],["pet-accessories.html","Pet Accessories"],["products.html","Browse Products"],
-    ["buying-guides.html","Buying Guides"],["comparisons.html","Comparisons"],["about.html","About Us"],["contact.html","Contact"]
+    ["index.html","Home"],["dog-accessories.html","Dog Accessories"],["cat-accessories.html","Cat Accessories"],
+    ["pet-accessories.html","Pet Accessories"],["products.html","Browse Products"],["best-sellers.html","Best Sellers"],
+    ["buying-guides.html","Buying Guides"],["comparisons.html","Comparisons"],["blog.html","Blog"],
+    ["about.html","About Us"],["contact.html","Contact"]
   ];
   const FOOT = [
-    ["pet-accessories.html","Pet Accessories"],["buying-guides.html","Buying Guides"],["about.html","About Us"],
-    ["contact.html","Contact"],["privacy-policy.html","Privacy Policy"],["affiliate-disclosure.html","Affiliate Disclosure"],["terms.html","Terms"]
+    ["dog-accessories.html","Dog Accessories"],["cat-accessories.html","Cat Accessories"],
+    ["pet-accessories.html","Pet Accessories"],["best-sellers.html","Best Sellers"],
+    ["product-reviews.html","Reviews"],["buying-guides.html","Buying Guides"],["blog.html","Blog"],
+    ["about.html","About Us"],["contact.html","Contact"],["privacy-policy.html","Privacy Policy"],
+    ["affiliate-disclosure.html","Affiliate Disclosure"],["terms.html","Terms"]
   ];
   const GA_MEASUREMENT_ID = "";
   if (/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) {
@@ -36,7 +41,7 @@
     slot("site-footer",false).innerHTML = `
       <div id="tray" class="tray" hidden aria-live="polite"><span id="trayText"></span><a class="btn btn-gold" href="comparisons.html">Compare now</a><button type="button" id="trayClear" class="btn btn-line">Clear</button></div>
       <footer class="site-footer"><div class="wrap"><p class="logo-foot">Smart<span>Pickora</span></p>
-      <p>Independent pet accessory research and buying guides. If affiliate links are active, we may earn a commission at no extra cost to you. When participating in the Amazon Associates Program, we display the required statement: “As an Amazon Associate I earn from qualifying purchases.” See our <a href="affiliate-disclosure.html">Affiliate Disclosure</a>.</p>
+      <p>Independent pet accessory research and buying guides. As an Amazon Associate I earn from qualifying purchases. If you buy through an affiliate link on this site, we may earn a commission at no extra cost to you. See our <a href="affiliate-disclosure.html">Affiliate Disclosure</a>.</p>
       <p class="links">${FOOT.map(([h,t])=>`<a href="${h}">${t}</a>`).join(" ")}</p><p>&copy; <span id="year">${new Date().getFullYear()}</span> SmartPickora. Product details and availability may change.</p></div></footer>`;
     const file=location.pathname.split("/").pop()||"index.html";
     document.querySelectorAll("#mainNav a").forEach(a=>{const p=a.getAttribute("href").split("?");if(p[0]===file)a.setAttribute("aria-current","page");});

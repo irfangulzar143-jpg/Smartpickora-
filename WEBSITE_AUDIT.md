@@ -6,7 +6,7 @@ Last reviewed: 2026-10-20
 - Repository: https://github.com/irfangulzar143-jpg/Smartpickora-
 - The site has a responsive shared header/footer, category browsing, demo product cards, search, price filters, sorting, comparison tools, About, Contact, Privacy Policy, Terms, Affiliate Disclosure, robots.txt and sitemap.xml.
 - A featured Dokotoo dress listing is linked from fashion-picks.html using the supplied Amazon URL and Associate ID tag `smartpickorau-20`.
-- Amazon link tracking and final Associates approval have NOT been independently confirmed.
+- Amazon Associates account approved and tag `smartpickorau-20` confirmed for US + UK (Smart, 2026-12-18). The required statement “As an Amazon Associate I earn from qualifying purchases” is shown as active. The rabbitgoo amzn.eu short link is left as-is — its tag cannot be verified from the short URL itself.
 - GA4 integration code is prepared in js/layout.js, but analytics is OFF until the real Measurement ID is entered.
 
 ## Critical before promotion
@@ -14,7 +14,7 @@ Last reviewed: 2026-10-20
 2. Keep the Amazon disclosure visible. Required wording: "As an Amazon Associate I earn from qualifying purchases." A short disclosure such as "(paid link)" should be near each affiliate link.
 3. Verify every affiliate link and its tag in Amazon Associates Central. A tagged URL alone does not prove account approval or a recorded commission.
 4. Do not manually invent or guess Amazon prices, ratings, review counts, stock, images or specifications. Check current product data against Amazon's current rules; use permitted Amazon tools/data sources where applicable.
-5. Add a real contact email and connect the contact form. Currently CONTACT_EMAIL in js/pages.js is blank; the form truthfully reports that messages are not sent.
+5. ~~Add a real contact email and connect the contact form. Currently CONTACT_EMAIL in js/pages.js is blank; the form truthfully reports that messages are not sent.~~ Done 2026-12-18: CONTACT_EMAIL is now smartpickora123@gmail.com; the form opens the visitor's mail app to that address, and the Contact page shows the email directly.
 6. Complete and review the Privacy Policy and Terms. They are currently marked as draft templates; update them to accurately describe the final analytics, cookies, hosting and contact setup.
 
 ## SEO review
