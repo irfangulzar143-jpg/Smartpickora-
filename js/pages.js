@@ -127,7 +127,7 @@
           <p class="muted">${esc(p.description)}</p>
           <p class="meta"><strong>Price:</strong> ${p.price == null ? "Check the retailer listing for the current price" : esc(p.price) + (p.priceNote ? " <span class=\"muted small\">(" + esc(p.priceNote) + ")</span>" : "")}</p>
           <p class="meta"><strong>Rating:</strong> ${p.rating == null ? "Not independently verified — check the retailer listing" : esc(p.rating)}</p>
-          ${p.colors ? `<div class="variations"><p class="meta"><strong>Colour:</strong> <span id="colorName">${esc(p.colors[0])}</span></p><div class="btn-row" role="group" aria-label="Choose a colour">${p.colors.map((col, i) => `<button type="button" class="btn ${i === 0 ? "btn-teal" : "btn-line"}" data-color="${esc(col)}" aria-pressed="${i === 0}">${esc(col)}</button>`).join("")}</div><p class="muted small">Photos show ${esc(p.photographedColor || p.colors[0])}. ${esc(p.colorNote || "Other colours are listed for this model — confirm availability on the listing; no photos exist for them yet.")}</p></div>` : ""}
+          ${p.colors ? `<div class="variations"><p class="meta"><strong>Color:</strong> <span id="colorName">${esc(p.colors[0])}</span></p><div class="btn-row" role="group" aria-label="Choose a color">${p.colors.map((col, i) => `<button type="button" class="btn ${i === 0 ? "btn-teal" : "btn-line"}" data-color="${esc(col)}" aria-pressed="${i === 0}">${esc(col)}</button>`).join("")}</div><p class="muted small">Photos show ${esc(p.photographedColor || p.colors[0])}. ${esc(p.colorNote || "Other colors are listed for this model — confirm availability on the listing; no photos exist for them yet.")}</p></div>` : ""}
           <div class="actions"><button type="button" class="btn btn-line" data-compare="${esc(p.id)}" aria-pressed="false">Compare</button>${affiliateButton(p)}</div>
         </div>
       </div>
@@ -274,10 +274,10 @@
     disclosure: {title: "Affiliate Disclosure", desc: "How SmartPickora discloses affiliate links and potential commissions to readers.", body: `
       <p>SmartPickora may use affiliate links. If you click an affiliate link and make a qualifying purchase, we may earn a commission at no additional cost to you. A commission does not mean a product is suitable for every shopper.</p>
       <h2>Amazon Associates disclosure</h2><p>SmartPickora participates in the Amazon Associates Program. <strong>“As an Amazon Associate I earn from qualifying purchases.”</strong></p>
-      <h2>How to recognise affiliate links</h2><p>Where affiliate links are active, we aim to place a clear notice near the link or product recommendation, in addition to this page. A retailer button may take you to a third-party website, where the retailer's terms, prices, availability and privacy policy apply.</p>
+      <h2>How to recognize affiliate links</h2><p>Where affiliate links are active, we aim to place a clear notice near the link or product recommendation, in addition to this page. A retailer button may take you to a third-party website, where the retailer's terms, prices, availability and privacy policy apply.</p>
       <h2>Product information and editorial independence</h2><p>Catalogue entries are real product listings, not verified endorsements or product tests. We do not claim personal testing unless a page describes a real test. Always check the current seller listing for price, stock, specifications, sizing, safety information and return terms.</p>
       <h2>Independence</h2><p>SmartPickora is an independent website and is not owned by or officially endorsed by Amazon or any retailer. Brand and product names belong to their respective owners.</p>
-      <h2>Updates</h2><p>This disclosure will be kept aligned with the affiliate programmes and links actually used on the site.</p>`}
+      <h2>Updates</h2><p>This disclosure will be kept aligned with the affiliate programs and links actually used on the site.</p>`}
   };
   function infoPage(key){
     const i = INFO[key];
